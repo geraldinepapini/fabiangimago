@@ -91,7 +91,7 @@
 <body>
 <main class="wrap">
   <div class="marca">
-    <a href="index.html" aria-label="Volver al inicio"><img class="logo" src="imagenes/logo-horizontal-blanco.png" alt="Fabián Gi, mago e ilusionista"></a>
+    <a href="index.html" aria-label="Volver al inicio"><img class="logo" src="imagenes1/logo-horizontal-blanco.png" alt="Fabián Gi, mago e ilusionista"></a>
   </div>
   <div class="barra" aria-hidden="true"><div id="prog"></div></div>
 
@@ -128,7 +128,7 @@
 const CONFIG = {
   ENDPOINT: "https://script.google.com/macros/s/AKfycbzrYMrFtRLf35RkKDheYjvszmIk4tQ5EJKYNLjcQZx8bAiRTDcei8OC9MlmeXP6JgVCaQ/exec",                 // Pegá acá la URL de tu Apps Script (ver instrucciones)
   WHATSAPP: "5493624551712",
-  PLAZO: "24 horas",            // Plazo que te comprometés a responder
+  PLAZO: " Máximo 2 horas",            // Plazo que te comprometés a responder
   SENA: "",                     // Ej: "30%". Si queda vacío, el texto dice solo "una seña"
 
   /* PRESUPUESTOS EN PDF (Drive)
@@ -142,8 +142,8 @@ const CONFIG = {
        personasMin, personasMax (números; cantidad aproximada de personas)
        edadMin, edadMax (números; edad que cumple, solo en cumpleaños infantil) */
   PRESUPUESTOS: [
-    { titulo:"Cumpleaños infantil (4 a 7 años)",  si:{tipo:"infantil", edadMin:4, edadMax:7},  url:"https://drive.google.com/file/d/1oOJjOv3Vtv-WES8K05Khdo5q_hp-Wk2u/view?usp=sharing" },
-    { titulo:"Cumpleaños infantil (8 a 12 años)", si:{tipo:"infantil", edadMin:8, edadMax:12}, url:"https://drive.google.com/file/d/1hY7zIYPIAOOptlMA9fouMuXjr7LzIaMK/view?usp=sharing" },
+    { titulo:"Cumpleaños infantil (4 a 7 años)",  si:{tipo:"infantil", edadMin:4, edadMax:7},  url:"https://drive.google.com/file/d/154cOKRraPa0S5vegr7J2oyinuet3mMVn/view?usp=sharing" },
+    { titulo:"Cumpleaños infantil (8 a 12 años)", si:{tipo:"infantil", edadMin:8, edadMax:12}, url:"https://drive.google.com/file/d/1gfOwIgKjjSXjmAUkY4gpuVv9NdIY-Bu-/view?usp=sharing" },
     { titulo:"Casamiento / 15 años",            si:{tipo:"social", festejo:["Casamiento","15 años"]}, url:"https://drive.google.com/file/d/1XfalhkfvYSS0vxWUEyHJ51CwIOkzv_-c/view?usp=sharing" },
     { titulo:"Cumpleaños adulto (hasta 50 invitados)",   si:{tipo:"social", festejo:"Cumpleaños adulto", personasMax:50}, url:"https://drive.google.com/file/d/1YgzC2edkuFQTyO3q3SZ4CyhFiSrOzwgn/view?usp=sharing" },
     { titulo:"Cumpleaños adulto (entre 50 y 80 invitados)", si:{tipo:"social", festejo:"Cumpleaños adulto", personasMin:51, personasMax:80}, url:"https://drive.google.com/file/d/1ROytwIkRj2oo_Rccaxpqh7R4cd_ZlNSN/view?usp=sharing" },
@@ -332,6 +332,11 @@ function elegirPresupuesto(out, personas){
 }
 
 /* ============ ENVÍO ============ */
+// Datos de la campaña (si la persona llegó desde una landing o un anuncio)
+const TRAZA = (function(){
+  const q = new URLSearchParams(location.search);
+  return ["lp","utm_source","utm_medium","utm_campaign","utm_content","utm_term"].filter(k => q.get(k)).map(k => k + ": " + q.get(k).slice(0,60)).join(" | ");
+})();
 const CORE = new Set(["tipo","nombre","whatsapp","email","fecha","horario","localidad","localidadOtra","origen","magia","propuesta"]);
 function payload(){
   const out = {}, labels = {};
@@ -351,7 +356,7 @@ function payload(){
     web: $("web").value, tipo: TIPOS[out.tipo], nombre: out.nombre, whatsapp: out.whatsapp.replace(/\D/g,"").replace(/^0+/,""),
     email: out.email || "", fechaEvento: out.fecha || "", horario: out.horario || "",
     localidad: out.localidad === "Otra localidad" ? (out.localidadOtra || "Otra") : out.localidad,
-    personas, tipoMagia: out.magia || out.propuesta || "", origen: out.origen || "", detalle
+    personas, tipoMagia: out.magia || out.propuesta || "", origen: out.origen || "", detalle: detalle + (TRAZA ? (detalle ? " | " : "") + "Llegó desde -> " + TRAZA : "")
   };
 }
 
@@ -365,10 +370,22 @@ async function enviar(){
       guardado = true;
     } catch (e) { guardado = false; }
   }
-  if (guardado){ try { if (window.fbq) fbq("track","Lead"); if (window.gtag) gtag("event","generate_lead"); } catch (e) {} }
   const resumen = `Hola Fabián, soy ${p.nombre}. Quiero cotizar un show: ${p.tipo}` + (p.fechaEvento ? `, fecha ${p.fechaEvento}` : "") + `, en ${p.localidad}.`
     + (pres ? " Vi el presupuesto y quiero confirmar disponibilidad." : manual ? " Mi evento es en otra localidad y necesito el presupuesto con el traslado." : "");
   $("fin-wa").href = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(resumen)}`;
+  if (guardado){
+    // Consulta enviada: pasamos a la página de gracias (ahí se mide la conversión)
+    try {
+      sessionStorage.setItem("gracias", JSON.stringify({
+        nombre: p.nombre.split(" ")[0],
+        modo: pres ? "pdf" : (manual ? "manual" : "sin"),
+        titulo: pres ? (pres.titulo || "") : "", url: pres ? pres.url : "",
+        wa: $("fin-wa").href, sena: CONFIG.SENA || "", plazo: CONFIG.PLAZO || "", lead: false
+      }));
+    } catch (e) {}
+    window.location.href = "gracias.html?ok=1";
+    return;
+  }
   $("panel-form").hidden = true; $("panel-fin").hidden = false; $("prog").style.width = "100%";
   const primer = p.nombre.split(" ")[0];
   const sena = CONFIG.SENA ? `una seña del ${CONFIG.SENA}` : "una seña";

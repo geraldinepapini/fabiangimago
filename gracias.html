@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¡Gracias por tu consulta! | Fabián Gi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+  :root{--telon:#0b0516;--telon-2:#2b1257;--papel:#f8f6fc;--tinta:#1a0e2e;--oro:#e10b17;--oro-claro:#efe6ff;--gris:#6a5f80;--linea:#ddd5ee;
+    --sans:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--telon);color:var(--tinta);font-family:var(--sans);min-height:100vh;
+       background-image:radial-gradient(ellipse at top,var(--telon-2),var(--telon) 60%)}
+  .wrap{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+  .marca{text-align:center;margin:8px 0 22px}
+  .marca img{display:block;margin:0 auto;width:70%;max-width:300px;height:auto}
+  .panel{background:var(--papel);border-radius:14px;padding:26px 22px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .check{width:58px;height:58px;border-radius:50%;background:#1f9d55;color:#fff;display:grid;place-items:center;font-size:1.9rem;font-weight:800;margin:0 auto 14px}
+  h1{font-weight:800;font-size:1.5rem;line-height:1.25;margin:0 0 8px;text-align:center}
+  .texto{color:var(--gris);margin:0 0 18px;text-align:center}
+  .presu{margin:8px 0 6px;border-top:2px solid var(--oro);padding-top:6px}
+  .presu h2{font-weight:800;font-size:1.15rem;margin:14px 0 10px}
+  .presu iframe{width:100%;height:440px;border:1.5px solid var(--linea);border-radius:8px;background:#fff}
+  .acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .acciones a{display:inline-block;padding:12px 16px;border:1.5px solid var(--tinta);border-radius:999px;color:var(--tinta);font-weight:600;text-decoration:none}
+  .nota{font-size:.88rem;color:var(--gris);margin:10px 0 0}
+  .centro{text-align:center}
+  .wa{display:inline-block;margin-top:16px;background:#1f9d55;color:#fff;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:999px}
+  .volver{display:block;text-align:center;margin-top:18px;color:var(--gris);font-size:.92rem}
+  [hidden]{display:none !important}
+</style>
+<!-- META PIXEL CODE -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '714360078361144');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=714360078361144&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- END META PIXEL CODE -->
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6B9140YN0P">
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6B9140YN0P');
+</script>
+
+</head>
+<body>
+<main class="wrap">
+  <div class="marca"><a href="index.html" aria-label="Volver al inicio"><img src="imagenes1/logo-horizontal-blanco.png" alt="Fabián Gi, mago ilusionista"></a></div>
+  <section class="panel">
+    <div class="check" aria-hidden="true">✓</div>
+    <h1 id="titulo">¡Gracias por tu consulta!</h1>
+    <p class="texto" id="texto"></p>
+    <div class="presu" id="presu" hidden>
+      <h2 id="presu-titulo">Tu presupuesto</h2>
+      <iframe id="frame" title="Presupuesto" hidden></iframe>
+      <div class="acciones">
+        <a id="ver" target="_blank" rel="noopener">Abrir el PDF</a>
+        <a id="bajar" target="_blank" rel="noopener" hidden>Descargar</a>
+      </div>
+      <p class="nota">Es un presupuesto orientativo, sujeto a disponibilidad de la fecha.</p>
+    </div>
+    <p class="centro"><a class="wa" id="wa" target="_blank" rel="noopener">Escribime por WhatsApp</a></p>
+    <a class="volver" href="index.html">Volver al inicio</a>
+  </section>
+</main>
+<script>
+(function(){
+  var WA_GENERICO = "https://wa.me/5493624551712?text=" + encodeURIComponent("Hola Fabián, acabo de enviar una consulta desde la web.");
+  var q = new URLSearchParams(location.search), d = null;
+  try { d = JSON.parse(sessionStorage.getItem("gracias") || "null"); } catch (e) {}
+  // Si alguien entra directo a esta página (sin haber enviado el formulario), lo mandamos a cotizar
+  if (q.get("ok") !== "1" && !d) { location.replace("cotizar.html"); return; }
+
+  var el = function (id) { return document.getElementById(id); };
+  var nombre = d && d.nombre ? d.nombre : "";
+  var sena = d && d.sena ? "una seña del " + d.sena : "una seña";
+  var plazo = d && d.plazo ? d.plazo : "24 horas";
+  var wa = d && d.wa && d.wa.indexOf("https://wa.me/") === 0 ? d.wa : WA_GENERICO;
+  el("wa").href = wa;
+
+  if (d && d.modo === "pdf" && d.url && d.url.indexOf("https://drive.google.com/") === 0) {
+    var m = d.url.match(/\/d\/([\w-]+)/) || d.url.match(/[?&]id=([\w-]+)/), id = m ? m[1] : "";
+    el("titulo").textContent = nombre ? "¡Gracias, " + nombre + "! Acá está tu presupuesto" : "¡Gracias! Acá está tu presupuesto";
+    el("texto").textContent = "Escribime por WhatsApp para confirmar la disponibilidad de tu fecha. La reserva se concreta con " + sena + ".";
+    el("presu").hidden = false;
+    el("presu-titulo").textContent = d.titulo || "Tu presupuesto";
+    el("ver").href = d.url;
+    if (id) {
+      el("frame").src = "https://drive.google.com/file/d/" + id + "/preview"; el("frame").hidden = false;
+      el("bajar").href = "https://drive.google.com/uc?export=download&id=" + id; el("bajar").hidden = false;
+    }
+  } else if (d && d.modo === "manual") {
+    el("titulo").textContent = nombre ? "¡Gracias, " + nombre + "! Recibí tu consulta" : "¡Gracias! Recibí tu consulta";
+    el("texto").textContent = "Como tu evento es en otra localidad, calculo el traslado a medida. Te envío el presupuesto por WhatsApp en un plazo de " + plazo + ".";
+  } else {
+    el("titulo").textContent = nombre ? "¡Gracias, " + nombre + "! Recibí tu consulta" : "¡Gracias! Recibí tu consulta";
+    el("texto").textContent = "Te respondo con el presupuesto por WhatsApp en un plazo de " + plazo + ". Si querés adelantar algo, escribime.";
+  }
+
+  // Medición: el evento Lead se envía una sola vez por consulta (aunque se recargue la página)
+  if (!d || !d.lead) {
+    try { if (window.fbq) fbq("track", "Lead"); } catch (e) {}
+    try { if (window.gtag) gtag("event", "generate_lead"); } catch (e) {}
+    if (d) { d.lead = true; try { sessionStorage.setItem("gracias", JSON.stringify(d)); } catch (e) {} }
+  }
+})();
+</script>
+</body>
+</html>

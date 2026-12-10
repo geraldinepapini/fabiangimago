@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"name": "pagina web",
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "pagina web"
+	}
+}
