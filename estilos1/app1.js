@@ -76,4 +76,41 @@ document.addEventListener('DOMContentLoaded', function () {
     ov.addEventListener('click', cerrar);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
   }
+  document.addEventListener("DOMContentLoaded", () => {
+  const track = document.getElementById("reviewsTrack");
+  const prevBtn = document.querySelector(".carousel-nav.prev");
+  const nextBtn = document.querySelector(".carousel-nav.next");
+  if (!track) return;
+
+  const getStep = () => {
+    const card = track.querySelector(".review-card");
+    return card ? card.offsetWidth + 20 : 320;
+  };
+
+  const moveNext = () => {
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (track.scrollLeft >= maxScroll - 5) {
+      track.scrollTo({ left: 0, behavior: "smooth" });
+    } else {
+      track.scrollBy({ left: getStep(), behavior: "smooth" });
+    }
+  };
+
+  const movePrev = () => {
+    if (track.scrollLeft <= 5) {
+      track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
+    } else {
+      track.scrollBy({ left: -getStep(), behavior: "smooth" });
+    }
+  };
+
+  if (nextBtn) nextBtn.addEventListener("click", moveNext);
+  if (prevBtn) prevBtn.addEventListener("click", movePrev);
+
+  // Avance automático cada 4 segundos (se pausa al pasar el mouse o tocar)
+  let autoSlide = setInterval(moveNext, 4000);
+  track.addEventListener("mouseenter", () => clearInterval(autoSlide));
+  track.addEventListener("mouseleave", () => autoSlide = setInterval(moveNext, 4000));
+  track.addEventListener("touchstart", () => clearInterval(autoSlide), { passive: true });
+});
 });
