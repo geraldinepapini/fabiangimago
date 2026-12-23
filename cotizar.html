@@ -141,9 +141,9 @@ const CONFIG = {
        lugarTipo, festejo, magia, motivo, propuesta, frecuencia, localidad
        personasMin, personasMax (números; cantidad aproximada de personas)
        edadMin, edadMax (números; edad que cumple, solo en cumpleaños infantil) */
-  PRESUPUESTOS: [
-    { titulo:"Cumpleaños infantil (4 a 7 años)",  si:{tipo:"infantil", edadMin:4, edadMax:7},  url:"https://drive.google.com/file/d/154cOKRraPa0S5vegr7J2oyinuet3mMVn/view?usp=sharing" },
-    { titulo:"Cumpleaños infantil (8 a 12 años)", si:{tipo:"infantil", edadMin:8, edadMax:12}, url:"https://drive.google.com/file/d/1gfOwIgKjjSXjmAUkY4gpuVv9NdIY-Bu-/view?usp=sharing" },
+  PRESUPUESTOS_RESISTENCIA: [
+    { titulo:"Cumpleaños infantil (4 a 7 años)",  si:{tipo:"infantil", edadMin:4, edadMax:7},  url:"https://drive.google.com/file/d/1MoYSr3mpF61Q-_EjIfn6uMOnWIpqEXKU/view?usp=sharing" },
+    { titulo:"Cumpleaños infantil (8 a 12 años)", si:{tipo:"infantil", edadMin:8, edadMax:12}, url:"https://drive.google.com/file/d/1dKx05MQnVpBTuLb2ugpAWXVpYg9nTj9V/view?usp=drive_link" },
     { titulo:"Casamiento / 15 años",            si:{tipo:"social", festejo:["Casamiento","15 años"]}, url:"https://drive.google.com/file/d/1XfalhkfvYSS0vxWUEyHJ51CwIOkzv_-c/view?usp=sharing" },
     { titulo:"Cumpleaños adulto (hasta 50 invitados)",   si:{tipo:"social", festejo:"Cumpleaños adulto", personasMax:50}, url:"https://drive.google.com/file/d/1YgzC2edkuFQTyO3q3SZ4CyhFiSrOzwgn/view?usp=sharing" },
     { titulo:"Cumpleaños adulto (entre 50 y 80 invitados)", si:{tipo:"social", festejo:"Cumpleaños adulto", personasMin:51, personasMax:80}, url:"https://drive.google.com/file/d/1ROytwIkRj2oo_Rccaxpqh7R4cd_ZlNSN/view?usp=sharing" },
@@ -153,8 +153,21 @@ const CONFIG = {
     { titulo:"Evento empresarial",              si:{tipo:"empresa"}, url:"https://drive.google.com/file/d/15I8-BWIrx8c6scnSKaP95UnkKxE-Rt9y/view?usp=sharing" },
     { titulo:"Local Gastrónomico",               si:{tipo:"bar"}, url:"https://drive.google.com/file/d/1FiTXQyEkEvfoyeeIGw_BGOPtlt90TDfG/view?usp=sharing" }
   ]
+
+   PRESUPUESTOS_CORRIENTES: [
+    { titulo:"Cumpleaños infantil (4 a 7 años)",  si:{tipo:"infantil", edadMin:4, edadMax:7},  url:"https://drive.google.com/file/d/1UceRuGHi_1XonDjw_ISw2iqto3cQaokj/view?usp=drive_link" },
+    { titulo:"Cumpleaños infantil (8 a 12 años)", si:{tipo:"infantil", edadMin:8, edadMax:12}, url:"https://drive.google.com/file/d/1CV3XbxZ9qY7kijEUIqn4NQ7n-ertultM/view?usp=drive_link" },
+    { titulo:"Casamiento / 15 años",            si:{tipo:"social", festejo:["Casamiento","15 años"]}, url:"" },
+    { titulo:"Cumpleaños adulto (hasta 50 invitados)",   si:{tipo:"social", festejo:"Cumpleaños adulto", personasMax:50}, url:"" },
+    { titulo:"Cumpleaños adulto (entre 50 y 80 invitados)", si:{tipo:"social", festejo:"Cumpleaños adulto", personasMin:51, personasMax:80}, url:"" },
+    { titulo:"Cumpleaños adulto (más de 80 invitados)", si:{tipo:"social", festejo:"Cumpleaños adulto", personasMin:81}, url:"" },
+    { titulo:"Evento social",                   si:{tipo:"social"}, url:"" },
+    { titulo:"Evento escolar",                  si:{tipo:"escolar"}, url:"" },
+    { titulo:"Evento empresarial",              si:{tipo:"empresa"}, url:"" },
+    { titulo:"Local Gastrónomico",              si:{tipo:"bar"}, url:"" }
+  ]
 };
-const LOCALIDADES = ["Resistencia","Corrientes","Fontana","Barranqueras","Puerto Vilelas","Puerto Tirol","Otra localidad"];
+const LOCALIDADES = ["Resistencia","Corrientes","Fontana","Barranqueras","Puerto Tirol","Otra localidad"];
 const TIPOS = {infantil:"Cumpleaños infantil", social:"Cumpleaños adulto / casamiento / 15 años",
                escolar:"Evento escolar o jardín", empresa:"Evento empresarial", bar:"Restaurante / bar", otro:"Otro"};
 
@@ -312,10 +325,14 @@ function next(){
   hist.push(cur); cur = vs[i + 1].id; render();
 }
 
+function listaPresupuestos(localidad){
+  return localidad === "Corrientes" ? CONFIG.PRESUPUESTOS_CORRIENTES : CONFIG.PRESUPUESTOS_RESISTENCIA;
+}
+
 /* ============ ELECCIÓN DEL PRESUPUESTO ============ */
 function elegirPresupuesto(out, personas){
   const n = Number(personas) || 0;
-  for (const r of CONFIG.PRESUPUESTOS){
+    for (const r of listaPresupuestos(out.localidad)){
     if (!r.url) continue;
     const ok = Object.entries(r.si || {}).every(([k, v]) => {
       if (k === "personasMin") return n >= v;
